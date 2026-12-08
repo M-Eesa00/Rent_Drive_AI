@@ -1,0 +1,100 @@
+.cr-race-track-wrap {
+    position: relative;
+    width: min(1060px, 100%);
+    margin: 63px auto 0;
+    isolation: isolate;
+}
+
+.cr-race-track {
+    position: absolute;
+    z-index: -1;
+    top: -105px;
+    left: 50%;
+    width: min(1200px, 118%);
+    height: calc(100% + 130px);
+    overflow: visible;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.cr-track-road {
+    fill: none;
+    stroke: #20232a;
+    stroke-width: 25;
+    stroke-linecap: round;
+}
+
+.cr-track-edge {
+    fill: none;
+    stroke: #454951;
+    stroke-width: 1;
+    stroke-dasharray: 4 9;
+}
+
+.cr-track-lights {
+    fill: none;
+    stroke: #fb923c;
+    stroke-width: 2;
+    stroke-dasharray: 3 28;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px rgba(249, 115, 22, .8));
+    animation: cr-track-lap 6s linear infinite;
+}
+
+.cr-track-car {
+    fill: #fb923c;
+    filter: drop-shadow(0 0 8px rgba(249, 115, 22, .65));
+}
+
+.cr-track-car-window {
+    fill: #17191e;
+}
+
+.cr-race-track-wrap .cr-preview {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+}
+
+.cr-race-track-wrap .cr-preview-caption {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes cr-track-lap {
+    to {
+        stroke-dashoffset: -124;
+    }
+}
+
+@media (max-width: 980px) {
+    .cr-race-track-wrap {
+        margin-top: 36px;
+    }
+
+    .cr-race-track {
+        top: -50px;
+        width: 132%;
+        height: calc(100% + 75px);
+        opacity: .55;
+    }
+}
+
+@media (max-width: 560px) {
+    .cr-race-track {
+        width: 150%;
+        opacity: .3;
+    }
+
+    .cr-track-road {
+        stroke-width: 18;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cr-track-lights,
+    .cr-track-car {
+        display: none;
+        animation: none;
+    }
+}

@@ -1,0 +1,208 @@
+:root {
+    --app-ink: #1c2028;
+    --app-muted: #727987;
+    --app-orange: #f97316;
+    --app-orange-dark: #ea580c;
+    --app-dark: #111318;
+    --app-border: #e8eaf0;
+    --app-surface: #fff;
+    --app-page: #f6f7f9;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.cr-app-page {
+    background: var(--app-page);
+    color: var(--app-ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.cr-app-navbar {
+    min-height: 76px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(17, 19, 24, .96);
+    box-shadow: 0 10px 32px rgba(17, 19, 24, .12);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.cr-app-navbar .container {
+    gap: 1rem;
+}
+
+.cr-app-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: #fff !important;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -.035em;
+}
+
+.cr-app-brand strong {
+    color: #fb923c;
+    font-weight: 750;
+}
+
+.cr-app-brand-mark {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(249, 115, 22, .35);
+    border-radius: 12px;
+    background: rgba(249, 115, 22, .12);
+    color: #fb923c;
+}
+
+.cr-app-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, .18);
+}
+
+.cr-app-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, .2);
+}
+
+.cr-app-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.cr-app-navbar .navbar-nav {
+    gap: .2rem;
+}
+
+.cr-app-link {
+    position: relative;
+    padding: .65rem .8rem !important;
+    border-radius: 8px;
+    color: #c6c8ce !important;
+    font-size: .83rem;
+    font-weight: 550;
+    transition: color .18s ease, background .18s ease;
+}
+
+.cr-app-link:hover,
+.cr-app-link.active {
+    background: rgba(255, 255, 255, .07);
+    color: #fff !important;
+}
+
+.cr-app-link.active::after {
+    position: absolute;
+    right: .8rem;
+    bottom: .28rem;
+    left: .8rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--app-orange);
+    content: "";
+}
+
+.cr-profile-toggle {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(249, 115, 22, .45);
+    border-radius: 50%;
+    background: rgba(249, 115, 22, .13);
+    color: #ffc08e;
+    font-size: .75rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cr-profile-toggle::after {
+    display: none;
+}
+
+.cr-profile-toggle:hover,
+.cr-profile-toggle:focus {
+    border-color: #fb923c;
+    background: rgba(249, 115, 22, .22);
+    color: #fff;
+}
+
+.cr-app-main {
+    width: min(1280px, calc(100% - 3rem));
+    padding-top: 108px;
+    padding-bottom: 3.5rem;
+}
+
+.cr-app-footer {
+    border-color: rgba(255, 255, 255, .08) !important;
+    background: var(--app-dark) !important;
+}
+
+.cr-footer-brand {
+    color: #f3f4f6;
+}
+
+.cr-footer-brand i {
+    color: var(--app-orange);
+}
+
+.cr-app-footer .nav-link {
+    transition: color .18s ease;
+}
+
+.cr-app-footer .nav-link:hover {
+    color: #fb923c !important;
+}
+
+@media (max-width: 991.98px) {
+    .cr-app-navbar .navbar-collapse {
+        padding: .6rem 0 1rem;
+    }
+
+    .cr-app-navbar .navbar-nav {
+        align-items: stretch !important;
+        gap: .15rem;
+    }
+
+    .cr-app-navbar .nav-item.dropdown {
+        margin: .4rem 0 0 !important;
+    }
+
+    .cr-app-main {
+        padding-top: 100px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cr-app-navbar {
+        min-height: 68px;
+    }
+
+    .cr-app-main {
+        width: calc(100% - 1.5rem);
+        padding-top: 90px;
+        padding-bottom: 2.5rem;
+    }
+
+    .cr-app-footer .nav {
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cr-app-page *,
+    .cr-app-page *::before,
+    .cr-app-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
